@@ -1,4 +1,4 @@
-# Journey App Budget Tracking Planning Document
+## Overview
 
 * Let users set and track fuel cost budgets over different time ranges (daily to yearly).  
 * Provide **visual feedback** (line graph) and **textual insights** (over/under budget statements).  
