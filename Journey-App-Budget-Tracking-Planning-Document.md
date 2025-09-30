@@ -13,7 +13,7 @@
 
 ## **Cost Calculation**
 
-* For each journey: journeyCost \= fuelUsedL \* costPerLitre (already stored in your DB).  
+* For each journey: `journeyCost \= fuelUsedL \* costPerLitre` (already stored in your DB).  
 * Budgets aggregate cost across journeys within the active period.
 
 ## **Backend Changes**
