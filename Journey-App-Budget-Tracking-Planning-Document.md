@@ -71,3 +71,48 @@
 * Reset: every January 1st.  
 * Calculation: sum of journeys in the year.
 
+## **Implementation Plan**
+
+### **Step 1 – UI groundwork**
+
+* Add **budget tracking toggle** in `settings.html`.  
+* Add **budget range dropdown** (Daily / Weekly / Monthly / Quarterly / Yearly) in `settings.html`.  
+* Add **reset day field** (for Monthly budgets, default \= 1st) in `settings.html`.  
+* Add **budget amount field** (currency input) in `settings.html`.  
+* Wrap all budget fields in a container `<div id="budgetSettings">` so you can easily hide/show them with one toggle in JS in `settings.html`.
+
+  ### **Step 2 – Backend \+ Settings logic**
+
+* Extend **GET /api/settings/:username** to return budget settings (`enabled, range, resetDay, amount`).  
+* Extend **POST /api/settings** (or create `PUT /api/settings/budget`) to save budget settings.  
+* Update `settings.js` to:  
+  * Load budget settings on page load.  
+  * Hide/show fields based on toggle.  
+  * Save values back to DB when user clicks “Save”.  
+* Store budget settings in a **nested object** in DB, e.g.:
+
+``` json
+{
+  "budget": {
+    "enabled": true,
+    "range": "monthly",
+    "resetDay": 1,
+    "amount": 200
+  }
+}
+```
+
+  ### **Step 3 – Budget view card \+ calculation**
+
+* Add “Budget View” card to `home.html`.  
+* Create **GET /api/budget/:username** endpoint:  
+  * Fetch user’s budget settings.  
+  * Aggregate journey data for the current period.  
+  * Return `{ period, cost, budget, overUnder }`.  
+* Update `home.js`:  
+  * Only show card if budget tracking is enabled.  
+  * Fetch budget data via endpoint.  
+  * Render a line chart (ploty.js, chart.js or Google chart).  
+  * Display summary text:  
+    * “This month: £145 of £200 → £55 under budget.”
+
