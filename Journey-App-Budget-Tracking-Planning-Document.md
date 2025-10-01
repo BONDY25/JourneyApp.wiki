@@ -81,7 +81,7 @@
 * Add **budget amount field** (currency input) in `settings.html`.  
 * Wrap all budget fields in a container `<div id="budgetSettings">` so you can easily hide/show them with one toggle in JS in `settings.html`.
 
-  ### **Step 2 – Backend \+ Settings logic**
+### **Step 2 – Backend \+ Settings logic**
 
 * Extend **GET /api/settings/:username** to return budget settings (`enabled, range, resetDay, amount`).  
 * Extend **POST /api/settings** (or create `PUT /api/settings/budget`) to save budget settings.  
@@ -102,7 +102,7 @@
 }
 ```
 
-  ### **Step 3 – Budget view card \+ calculation**
+### **Step 3 – Budget view card \+ calculation**
 
 * Add “Budget View” card to `home.html`.  
 * Create **GET /api/budget/:username** endpoint:  
