@@ -1,4 +1,4 @@
-## Add Graphs to Full Stats Page**
+## Add Graphs to Full Stats Page
 
 ### **Overview**
 
